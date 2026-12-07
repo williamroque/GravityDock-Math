@@ -19,6 +19,7 @@ import { MatrixMultiplyNode } from './nodes/linear-algebra/MatrixMultiplyNode';
 import { MatrixDotProductNode } from './nodes/linear-algebra/MatrixDotProductNode';
 import { MatrixCrossProductNode } from './nodes/linear-algebra/MatrixCrossProductNode';
 import { UnitConvertNode } from './nodes/units/UnitConvertNode';
+import { LinspaceNode } from './nodes/sequences/LinspaceNode';
 import type { GravityDockAPI } from '@gravitydock/types';
 
 declare const gravityDock: GravityDockAPI;
@@ -44,7 +45,8 @@ const nodes = [
     new MatrixMultiplyNode(),
     new MatrixDotProductNode(),
     new MatrixCrossProductNode(),
-    new UnitConvertNode()
+    new UnitConvertNode(),
+    new LinspaceNode()
 ];
 
 const serializableNodes = nodes.map(n => ({
