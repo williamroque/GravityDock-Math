@@ -1,55 +1,96 @@
+import type { GravityDockAPI, NodeDefinition } from '@gravitydock/types';
+import { deserializeDataframeInputs, serializeDataframeOutputs } from './utils/dataframe';
+
 import { MathExpressionNode } from './nodes/expressions/MathExpressionNode';
-import { EvaluateDataframeNode } from './nodes/expressions/EvaluateDataframeNode';
 import { EvaluateScalarNode } from './nodes/expressions/EvaluateScalarNode';
+import { EvaluateDataframeNode } from './nodes/expressions/EvaluateDataframeNode';
+import { MathFunctionNode } from './nodes/expressions/MathFunctionNode';
+import { ArrayMathNode } from './nodes/expressions/ArrayMathNode';
+import { ArrayReduceNode } from './nodes/expressions/ArrayReduceNode';
+import { MathConstantNode } from './nodes/expressions/MathConstantNode';
+
 import { DifferentiateNode } from './nodes/symbolic/DifferentiateNode';
 import { IntegrateNode } from './nodes/symbolic/IntegrateNode';
+import { LimitNode } from './nodes/symbolic/LimitNode';
 import { SolveNode } from './nodes/symbolic/SolveNode';
 import { AlgebraNode } from './nodes/symbolic/AlgebraNode';
-import { LimitNode } from './nodes/symbolic/LimitNode';
-import { ExpressionToLatexNode } from './nodes/latex/ExpressionToLatexNode';
-import { LatexRenderNode } from './nodes/latex/LatexRenderNode';
-import { LatexTemplateNode } from './nodes/latex/LatexTemplateNode';
+import { SubstituteNode } from './nodes/symbolic/SubstituteNode';
+import { TaylorSeriesNode } from './nodes/symbolic/TaylorSeriesNode';
+import { NumericalSolveNode } from './nodes/symbolic/NumericalSolveNode';
+import { SummationNode } from './nodes/symbolic/SummationNode';
+import { OdeSolverNode } from './nodes/symbolic/OdeSolverNode';
+
 import { MatrixNode } from './nodes/linear-algebra/MatrixNode';
-import { MatrixDeterminantNode } from './nodes/linear-algebra/MatrixDeterminantNode';
-import { MatrixInverseNode } from './nodes/linear-algebra/MatrixInverseNode';
-import { MatrixTransposeNode } from './nodes/linear-algebra/MatrixTransposeNode';
-import { MatrixTraceNode } from './nodes/linear-algebra/MatrixTraceNode';
-import { MatrixAddNode } from './nodes/linear-algebra/MatrixAddNode';
-import { MatrixMultiplyNode } from './nodes/linear-algebra/MatrixMultiplyNode';
-import { MatrixDotProductNode } from './nodes/linear-algebra/MatrixDotProductNode';
-import { MatrixCrossProductNode } from './nodes/linear-algebra/MatrixCrossProductNode';
-import { UnitConvertNode } from './nodes/units/UnitConvertNode';
+import { SpecialMatrixNode } from './nodes/linear-algebra/SpecialMatrixNode';
+import { MatrixOperationNode } from './nodes/linear-algebra/MatrixOperationNode';
+import { MatrixTransformNode } from './nodes/linear-algebra/MatrixTransformNode';
+import { MatrixPropertyNode } from './nodes/linear-algebra/MatrixPropertyNode';
+import { MatrixSolveNode } from './nodes/linear-algebra/MatrixSolveNode';
+import { MatrixEigenNode } from './nodes/linear-algebra/MatrixEigenNode';
+import { MatrixDecomposeNode } from './nodes/linear-algebra/MatrixDecomposeNode';
+import { MatrixManipulateNode } from './nodes/linear-algebra/MatrixManipulateNode';
+
 import { LinspaceNode } from './nodes/sequences/LinspaceNode';
-import type { GravityDockAPI } from '@gravitydock/types';
+import { LogspaceNode } from './nodes/sequences/LogspaceNode';
+import { MeshgridNode } from './nodes/sequences/MeshgridNode';
+import { InterpolateNode } from './nodes/sequences/InterpolateNode';
+import { FftNode } from './nodes/sequences/FftNode';
+
+import { ComplexNode } from './nodes/number-systems/ComplexNode';
+import { CombinatoricsNode } from './nodes/number-systems/CombinatoricsNode';
+import { NumberTheoryNode } from './nodes/number-systems/NumberTheoryNode';
+
+import { ExpressionToLatexNode } from './nodes/latex/ExpressionToLatexNode';
+import { LatexTemplateNode } from './nodes/latex/LatexTemplateNode';
+import { LatexToExpressionNode } from './nodes/latex/LatexToExpressionNode';
+import { LatexRenderNode } from './nodes/latex/LatexRenderNode';
 
 declare const gravityDock: GravityDockAPI;
 
-const nodes = [
+const nodes: NodeDefinition[] = [
     new MathExpressionNode(),
-    new EvaluateDataframeNode(),
     new EvaluateScalarNode(),
+    new EvaluateDataframeNode(),
+    new MathFunctionNode(),
+    new ArrayMathNode(),
+    new ArrayReduceNode(),
+    new MathConstantNode(),
     new DifferentiateNode(),
     new IntegrateNode(),
+    new LimitNode(),
     new SolveNode(),
     new AlgebraNode(),
-    new LimitNode(),
-    new ExpressionToLatexNode(),
-    new LatexRenderNode(),
-    new LatexTemplateNode(),
+    new SubstituteNode(),
+    new TaylorSeriesNode(),
+    new NumericalSolveNode(),
+    new SummationNode(),
+    new OdeSolverNode(),
     new MatrixNode(),
-    new MatrixDeterminantNode(),
-    new MatrixInverseNode(),
-    new MatrixTransposeNode(),
-    new MatrixTraceNode(),
-    new MatrixAddNode(),
-    new MatrixMultiplyNode(),
-    new MatrixDotProductNode(),
-    new MatrixCrossProductNode(),
-    new UnitConvertNode(),
-    new LinspaceNode()
+    new SpecialMatrixNode(),
+    new MatrixOperationNode(),
+    new MatrixTransformNode(),
+    new MatrixPropertyNode(),
+    new MatrixSolveNode(),
+    new MatrixEigenNode(),
+    new MatrixDecomposeNode(),
+    new MatrixManipulateNode(),
+    new LinspaceNode(),
+    new LogspaceNode(),
+    new MeshgridNode(),
+    new InterpolateNode(),
+    new FftNode(),
+    new ComplexNode(),
+    new CombinatoricsNode(),
+    new NumberTheoryNode(),
+    new ExpressionToLatexNode(),
+    new LatexTemplateNode(),
+    new LatexToExpressionNode(),
+    new LatexRenderNode(),
 ];
 
-const serializableNodes = nodes.map(n => ({
+const nodeMap = new Map<string, NodeDefinition>(nodes.map((n) => [n.typeId, n]));
+
+const serializableNodes = nodes.map((n) => ({
     typeId: n.typeId,
     displayName: n.displayName,
     category: n.category,
@@ -59,15 +100,17 @@ const serializableNodes = nodes.map(n => ({
     outputs: n.outputs,
     properties: n.properties,
     dynamicInputs: n.dynamicInputs,
-    dynamicOutputs: n.dynamicOutputs
+    dynamicOutputs: n.dynamicOutputs,
 }));
 
 gravityDock.registerNodes(serializableNodes);
 
 gravityDock.onEvaluateNode(async ({ typeId, inputs, properties }: any) => {
-    const node = nodes.find(n => n.typeId === typeId);
+    const node = nodeMap.get(typeId);
     if (!node) {
         throw new Error(`Unknown node type: ${typeId}`);
     }
-    return await node.evaluate(inputs, properties);
+    const parsedInputs = deserializeDataframeInputs(inputs);
+    const result = await node.evaluate(parsedInputs, properties);
+    return serializeDataframeOutputs(result);
 });

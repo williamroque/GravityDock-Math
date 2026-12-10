@@ -1,28 +1,28 @@
 import { BaseNode } from '@gravitydock/types';
 import type { InputDefinition, OutputDefinition, PropertyDefinition } from '@gravitydock/types';
-import { MathCategory } from '../../category';
+import { SequencesCategory } from '../../category';
 
 export class LinspaceNode extends BaseNode {
     readonly typeId = 'math-linspace';
     readonly displayName = 'Linspace';
-    readonly category = MathCategory;
+    readonly category = SequencesCategory;
     readonly visible = true;
 
     readonly inputs: InputDefinition[] = [
         { name: 'Start', acceptsType: 'core:number' },
         { name: 'End', acceptsType: 'core:number' },
-        { name: 'Count', acceptsType: 'core:number' }
+        { name: 'Count', acceptsType: 'core:number' },
     ];
 
     readonly outputs: OutputDefinition[] = [
-        { name: 'Array', outputType: 'core:number-array' }
+        { name: 'Array', outputType: 'core:number-array' },
     ];
 
     readonly properties: PropertyDefinition[] = [
         { name: 'start', label: 'Start', type: 'number', defaultValue: 0 },
         { name: 'end', label: 'End', type: 'number', defaultValue: 10 },
         { name: 'count', label: 'Count', type: 'number', defaultValue: 50, min: 0, step: 1 },
-        { name: 'endpoint', label: 'Include End', type: 'boolean', defaultValue: true }
+        { name: 'endpoint', label: 'Include End', type: 'boolean', defaultValue: true },
     ];
 
     async evaluate(inputs: Record<string, any>, properties: Record<string, any>): Promise<Record<string, any>> {
@@ -32,12 +32,8 @@ export class LinspaceNode extends BaseNode {
         const count = Math.max(0, Math.floor(rawCount));
         const includeEnd = properties['endpoint'] !== false;
 
-        if (count === 0) {
-            return { Array: [] };
-        }
-        if (count === 1) {
-            return { Array: [start] };
-        }
+        if (count === 0) return { Array: [] };
+        if (count === 1) return { Array: [start] };
 
         const arr = new Array<number>(count);
         const divisor = includeEnd ? count - 1 : count;
@@ -51,12 +47,8 @@ export class LinspaceNode extends BaseNode {
     }
 
     private resolveNumber(inputVal: unknown, propVal: unknown, fallback: number): number {
-        if (typeof inputVal === 'number' && Number.isFinite(inputVal)) {
-            return inputVal;
-        }
-        if (typeof propVal === 'number' && Number.isFinite(propVal)) {
-            return propVal;
-        }
+        if (typeof inputVal === 'number' && Number.isFinite(inputVal)) return inputVal;
+        if (typeof propVal === 'number' && Number.isFinite(propVal)) return propVal;
         return fallback;
     }
 }

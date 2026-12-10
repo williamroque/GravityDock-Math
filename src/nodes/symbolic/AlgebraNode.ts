@@ -1,68 +1,82 @@
 import { BaseNode } from '@gravitydock/types';
 import type { InputDefinition, OutputDefinition, PropertyDefinition } from '@gravitydock/types';
-import { MathCategory } from '../../category';
+import * as math from 'mathjs';
 import nerdamer from 'nerdamer-prime';
 import 'nerdamer-prime/Algebra';
 import 'nerdamer-prime/Calculus';
+import { CalculusCategory } from '../../category';
+import { extractExpression, makeExpression, normalizeForMathjs } from '../../utils/expression';
 
 export class AlgebraNode extends BaseNode {
     readonly typeId = 'math-algebra';
     readonly displayName = 'Algebra';
-    readonly category = MathCategory;
+    readonly category = CalculusCategory;
     readonly visible = true;
-    
+
     readonly inputs: InputDefinition[] = [
-        { name: 'Expression', acceptsType: 'core:expression' }
+        { name: 'Expression', acceptsType: 'core:expression' },
     ];
-    
+
     readonly outputs: OutputDefinition[] = [
-        { name: 'Expression', outputType: 'core:expression' }
+        { name: 'Expression', outputType: 'core:expression' },
     ];
-    
+
     readonly properties: PropertyDefinition[] = [
-        { 
-            name: 'operation', 
-            label: 'Operation', 
-            type: 'select' as any, 
+        {
+            name: 'operation',
+            label: 'Operation',
+            type: 'select',
             options: [
-                { value: 'simplify', label: 'Simplify' },
-                { value: 'expand', label: 'Expand' },
-                { value: 'factor', label: 'Factor' },
-                { value: 'partfrac', label: 'Partial Fractions' }
+                { value: 'Simplify', label: 'Simplify' },
+                { value: 'Expand', label: 'Expand' },
+                { value: 'Factor', label: 'Factor' },
+                { value: 'Partial Fractions', label: 'Partial Fractions' },
+                { value: 'Complete Square', label: 'Complete the Square' },
             ],
-            defaultValue: 'simplify' 
+            defaultValue: 'Simplify',
+            isPrimary: true,
         },
-        { name: 'variable', label: 'Variable (for partfrac)', type: 'string', defaultValue: 'x' }
+        { name: 'expression', label: 'Expression Fallback', type: 'expression', defaultValue: '(x + 1)^2 - x^2' },
+        { name: 'variable', label: 'Variable (partfrac / sqcomp)', type: 'string', defaultValue: 'x' },
     ];
 
     async evaluate(inputs: Record<string, any>, properties: Record<string, any>): Promise<Record<string, any>> {
-        const exprInput = inputs['Expression'];
-        const exprStr = (typeof exprInput === 'string' ? exprInput : exprInput?.source) || '';
-        const operation = properties['operation'] || 'simplify';
-        const variable = (properties['variable'] as string)?.trim() || 'x';
+        const exprStr = extractExpression(inputs['Expression'], properties['expression']);
+        if (!exprStr) return { 'Expression': makeExpression('') };
 
-        if (!exprStr) return { 'Expression': null };
+        const op = String(properties['operation'] || 'Simplify');
+        const variable = String(properties['variable'] ?? 'x').trim() || 'x';
 
         try {
-            let result;
-            if (operation === 'simplify') {
-                result = nerdamer(exprStr);
-            } else if (operation === 'expand') {
-                result = nerdamer(`expand(${exprStr})`);
-            } else if (operation === 'factor') {
-                result = nerdamer(`factor(${exprStr})`);
-            } else if (operation === 'partfrac') {
-                result = nerdamer(`partfrac(${exprStr}, ${variable})`);
-            } else {
-                result = nerdamer(exprStr);
+            let resultText: string;
+            switch (op) {
+                case 'Simplify': {
+                    try {
+                        resultText = nerdamer(`simplify(${exprStr})`).text();
+                    } catch {
+                        resultText = math.simplify(normalizeForMathjs(exprStr)).toString();
+                    }
+                    break;
+                }
+                case 'Expand':
+                    resultText = nerdamer(`expand(${exprStr})`).text();
+                    break;
+                case 'Factor':
+                    resultText = nerdamer(`factor(${exprStr})`).text();
+                    break;
+                case 'Partial Fractions':
+                    resultText = nerdamer(`partfrac(${exprStr}, ${variable})`).text();
+                    break;
+                case 'Complete Square':
+                    resultText = nerdamer(`sqcomp(${exprStr}, ${variable})`).text();
+                    break;
+                default:
+                    resultText = nerdamer(`simplify(${exprStr})`).text();
             }
 
-            return {
-                'Expression': { isExpression: true, source: result.text() }
-            };
-        } catch (e) {
-            console.error(`Error in algebra operation ${operation}:`, e);
-            return { 'Expression': null };
+            return { 'Expression': makeExpression(resultText) };
+        } catch (err: any) {
+            throw new Error(`Algebra "${op}" failed for "${exprStr}": ${err?.message || err}`);
         }
     }
 }

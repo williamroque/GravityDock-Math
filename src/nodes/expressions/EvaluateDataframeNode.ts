@@ -1,104 +1,96 @@
 import { BaseNode } from '@gravitydock/types';
 import type { InputDefinition, OutputDefinition, PropertyDefinition } from '@gravitydock/types';
-import { MathCategory } from '../../category';
 import * as math from 'mathjs';
-import * as aq from 'arquero';
+import { ExpressionsCategory } from '../../category';
+import { isArqueroTable, tableFromColumns, tableFromRows } from '../../utils/dataframe';
+import { extractExpression, normalizeForMathjs } from '../../utils/expression';
 
 export class EvaluateDataframeNode extends BaseNode {
     readonly typeId = 'math-evaluate-dataframe';
-    readonly displayName = 'Evaluate—Dataframe';
-    readonly category = MathCategory;
+    readonly displayName = 'Evaluate — Dataframe';
+    readonly category = ExpressionsCategory;
     readonly visible = true;
-    
+
     readonly inputs: InputDefinition[] = [
         { name: 'Expression', acceptsType: 'core:expression' },
-        { name: 'Data', acceptsType: 'core:number-array' }
+        { name: 'Data', acceptsType: ['core:dataframe', 'core:number-array', 'core:number'] },
     ];
-    
+
     readonly outputs: OutputDefinition[] = [
-        { name: 'Result', outputType: 'core:dataframe' }
+        { name: 'Result', outputType: 'core:dataframe' },
     ];
-    
+
     readonly properties: PropertyDefinition[] = [
-        { name: 'variable', label: 'Variable', type: 'string', defaultValue: 'x' },
+        { name: 'expression', label: 'Expression Fallback', type: 'expression', defaultValue: 'x^2' },
+        { name: 'variable', label: 'Array Variable', type: 'string', defaultValue: 'x', description: 'Variable name when Data is a Number Array or Scalar' },
         { name: 'variableColumn', label: 'Variable Column', type: 'string', defaultValue: 'x' },
-        { name: 'resultColumn', label: 'Result Column', type: 'string', defaultValue: 'y' }
+        { name: 'resultColumn', label: 'Result Column', type: 'string', defaultValue: 'y' },
     ];
 
     async evaluate(inputs: Record<string, any>, properties: Record<string, any>): Promise<Record<string, any>> {
-        const exprInput = inputs['Expression'];
-        const exprStr = (typeof exprInput === 'string' ? exprInput : exprInput?.source) || '';
+        const exprStr = extractExpression(inputs['Expression'], properties['expression']);
         const data = inputs['Data'];
-        const variable = (properties['variable'] as string)?.trim() || 'x';
-        const variableColumn = (properties['variableColumn'] as string)?.trim() || 'x';
-        const resultColumn = (properties['resultColumn'] as string)?.trim() || 'y';
+        const variable = String(properties['variable'] ?? 'x').trim() || 'x';
+        const variableColumn = String(properties['variableColumn'] ?? 'x').trim() || 'x';
+        const resultColumn = String(properties['resultColumn'] ?? 'y').trim() || 'y';
 
         if (!exprStr) {
-            return { 'Result': { __arqueroData: { [variableColumn]: [], [resultColumn]: [] } } };
+            throw new Error('Expression is empty.');
         }
 
         let compiled;
         try {
-            compiled = math.compile(exprStr);
-        } catch (e) {
-            console.error('Error compiling expression:', e);
-            return { 'Result': { __arqueroData: { [variableColumn]: [], [resultColumn]: [] } } };
+            compiled = math.compile(normalizeForMathjs(exprStr));
+        } catch (err: any) {
+            throw new Error(`Invalid expression "${exprStr}": ${err?.message || err}`);
         }
 
         if (data === undefined || data === null) {
-            let res;
-            try {
-                res = compiled.evaluate();
-            } catch (e) {
-                res = NaN;
-            }
-            const tableData = { [resultColumn]: [res] };
-            return { 'Result': { __arqueroData: tableData } };
+            const res = compiled.evaluate();
+            return { Result: tableFromColumns({ [resultColumn]: [res] }, [resultColumn]) };
         }
 
         if (typeof data === 'number') {
-            let res;
-            try {
-                res = compiled.evaluate({ [variable]: data });
-            } catch (e) {
-                res = NaN;
-            }
-            const tableData = { [variableColumn]: [data], [resultColumn]: [res] };
-            return { 'Result': { __arqueroData: tableData } };
+            const res = compiled.evaluate({ [variable]: data });
+            return {
+                Result: tableFromColumns({ [variableColumn]: [data], [resultColumn]: [res] }, [variableColumn, resultColumn]),
+            };
         }
 
-        let rows: any[] = [];
-        
+        if (isArqueroTable(data)) {
+            const rows: Record<string, any>[] = data.objects();
+            const cols: string[] = data.columnNames();
+            const outCols = cols.includes(resultColumn) ? cols : [...cols, resultColumn];
+            const outRows = rows.map((row) => {
+                let res: any;
+                try {
+                    res = compiled.evaluate({ ...row });
+                } catch {
+                    res = NaN;
+                }
+                return { ...row, [resultColumn]: res === undefined ? null : res };
+            });
+            return { Result: tableFromRows(outRows, outCols) };
+        }
+
         if (Array.isArray(data)) {
-            rows = data;
-        } else if (data && typeof data.objects === 'function') {
-            rows = data.objects();
-        } else if (data.Data && typeof data.Data.objects === 'function') {
-            rows = data.Data.objects();
-        } else {
-            return { 'Result': { __arqueroData: { [variableColumn]: [], [resultColumn]: [] } } };
+            const outRows = data.map((item) => {
+                const isPlainObject = typeof item === 'object' && item !== null && !Array.isArray(item);
+                const scope = isPlainObject ? { ...item } : { [variable]: item };
+                let res: any;
+                try {
+                    res = compiled.evaluate(scope);
+                } catch {
+                    res = NaN;
+                }
+                if (res === undefined) res = null;
+                return isPlainObject
+                    ? { ...item, [resultColumn]: res }
+                    : { [variableColumn]: item, [resultColumn]: res };
+            });
+            return { Result: tableFromRows(outRows) };
         }
 
-        const outRows = rows.map(item => {
-            const isPlainObject = typeof item === 'object' && item !== null && !Array.isArray(item);
-            const scope = isPlainObject ? { ...item, [variable]: item } : { [variable]: item };
-            let res: any;
-            try {
-                res = compiled.evaluate(scope);
-            } catch {
-                res = NaN;
-            }
-            if (res === undefined) {
-                res = null;
-            }
-            return isPlainObject
-                ? { ...item, [resultColumn]: res }
-                : { [variableColumn]: item, [resultColumn]: res };
-        });
-
-        const tableData = outRows.length > 0 ? outRows : { [variableColumn]: [], [resultColumn]: [] };
-        return { 
-            'Result': { __arqueroData: tableData }
-        };
+        throw new Error('Unsupported Data input type. Expected a Dataframe, Number Array, or Number.');
     }
 }
