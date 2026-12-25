@@ -8,6 +8,7 @@ import { extractExpression, makeExpression } from '../../utils/expression';
 export class DifferentiateNode extends BaseNode {
     readonly typeId = 'math-differentiate';
     readonly displayName = 'Differentiate';
+    readonly description = 'Computes the symbolic derivative of an expression to a specified order.';
     readonly category = CalculusCategory;
     readonly visible = true;
 

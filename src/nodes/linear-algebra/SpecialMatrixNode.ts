@@ -7,6 +7,7 @@ import { toNumericArray, unwrapMathResult, type Matrix2D } from '../../utils/mat
 export class SpecialMatrixNode extends BaseNode {
     readonly typeId = 'math-matrix-special';
     readonly displayName = 'Special Matrix';
+    readonly description = 'Generates identity, zero, ones, diagonal, constant, or Hilbert matrices.';
     readonly category = LinearAlgebraCategory;
     readonly visible = true;
 

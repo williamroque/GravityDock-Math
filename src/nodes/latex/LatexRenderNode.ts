@@ -29,6 +29,7 @@ const MAX_CACHE_ENTRIES = 128;
 export class LatexRenderNode extends RenderNode {
     readonly typeId = 'math-latex-render';
     readonly displayName = 'LaTeX Render';
+    readonly description = 'Renders a LaTeX string, expression, or matrix into an SVG via MathJax.';
     readonly category = LatexCategory;
     readonly visible = true;
 

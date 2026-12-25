@@ -7,6 +7,7 @@ import { formatMatrixLatex, isNumericMatrix } from '../../utils/matrix';
 export class LatexTemplateNode extends BaseNode {
     readonly typeId = 'math-latex-template';
     readonly displayName = 'LaTeX Template';
+    readonly description = 'Substitutes dynamic inputs into a LaTeX template with an optional equation environment wrapper.';
     readonly category = LatexCategory;
     readonly visible = true;
 

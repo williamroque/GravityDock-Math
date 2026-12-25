@@ -7,6 +7,7 @@ import { toMatrix2D, toNumericArray, unwrapMathResult } from '../../utils/matrix
 export class MatrixOperationNode extends BaseNode {
     readonly typeId = 'math-matrix-operation';
     readonly displayName = 'Matrix Operation';
+    readonly description = 'Performs matrix addition, subtraction, multiplication, Kronecker, element-wise, dot, or cross products.';
     readonly category = LinearAlgebraCategory;
     readonly visible = true;
 

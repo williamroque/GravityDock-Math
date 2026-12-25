@@ -9,6 +9,7 @@ import { extractExpression, makeExpression, normalizeForMathjs } from '../../uti
 export class TaylorSeriesNode extends BaseNode {
     readonly typeId = 'math-taylor';
     readonly displayName = 'Taylor Series';
+    readonly description = 'Computes a symbolic Taylor series polynomial and its coefficients around a center point.';
     readonly category = CalculusCategory;
     readonly visible = true;
 

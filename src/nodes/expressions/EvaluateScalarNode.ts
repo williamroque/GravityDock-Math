@@ -7,6 +7,7 @@ import { extractExpression, normalizeForMathjs } from '../../utils/expression';
 export class EvaluateScalarNode extends BaseNode {
     readonly typeId = 'math-evaluate-scalar';
     readonly displayName = 'Evaluate — Scalar';
+    readonly description = 'Evaluates a scalar math formula with dynamically bound numeric variable inputs.';
     readonly category = ExpressionsCategory;
     readonly visible = true;
 

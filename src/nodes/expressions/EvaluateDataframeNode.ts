@@ -8,6 +8,7 @@ import { extractExpression, normalizeForMathjs } from '../../utils/expression';
 export class EvaluateDataframeNode extends BaseNode {
     readonly typeId = 'math-evaluate-dataframe';
     readonly displayName = 'Evaluate — Dataframe';
+    readonly description = 'Evaluates a math expression across rows of a dataframe, array, or scalar and appends a result column.';
     readonly category = ExpressionsCategory;
     readonly visible = true;
 

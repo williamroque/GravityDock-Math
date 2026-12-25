@@ -8,6 +8,7 @@ import { toMatrix2D, unwrapMathResult, type Matrix2D } from '../../utils/matrix'
 export class MatrixManipulateNode extends BaseNode {
     readonly typeId = 'math-matrix-manipulate';
     readonly displayName = 'Matrix Manipulate';
+    readonly description = 'Extracts rows, columns, or slices, reshapes, stacks, flattens, or converts matrices to dataframes.';
     readonly category = LinearAlgebraCategory;
     readonly visible = true;
 

@@ -7,6 +7,7 @@ import { extractFreeVariables, makeExpression, normalizeForMathjs } from '../../
 export class MathExpressionNode extends BaseNode {
     readonly typeId = 'math-expression';
     readonly displayName = 'Math Expression';
+    readonly description = 'Parses a mathematical expression string and outputs the expression object with its free variables.';
     readonly category = ExpressionsCategory;
     readonly visible = true;
 

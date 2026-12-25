@@ -9,6 +9,7 @@ import { extractExpression, makeExpression, normalizeForMathjs, normalizePointFo
 export class LimitNode extends BaseNode {
     readonly typeId = 'math-limit';
     readonly displayName = 'Limit';
+    readonly description = 'Computes two-sided or one-sided symbolic limits of an expression as a variable approaches a point.';
     readonly category = CalculusCategory;
     readonly visible = true;
 

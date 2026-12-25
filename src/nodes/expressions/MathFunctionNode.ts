@@ -37,6 +37,7 @@ const FUNCTIONS = [
 export class MathFunctionNode extends BaseNode {
     readonly typeId = 'math-function';
     readonly displayName = 'Math Function';
+    readonly description = 'Applies a unary math function (trig, hyperbolic, log, rounding, gamma, or erf) to a number or array.';
     readonly category = ExpressionsCategory;
     readonly visible = true;
 

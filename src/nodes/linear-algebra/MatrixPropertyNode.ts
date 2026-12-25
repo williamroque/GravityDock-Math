@@ -7,6 +7,7 @@ import { computeConditionNumber, computeMatrixRank, toMatrix2D } from '../../uti
 export class MatrixPropertyNode extends BaseNode {
     readonly typeId = 'math-matrix-property';
     readonly displayName = 'Matrix Property';
+    readonly description = 'Computes determinant, trace, rank, norms, condition number, dimensions, or symmetry of a matrix.';
     readonly category = LinearAlgebraCategory;
     readonly visible = true;
 

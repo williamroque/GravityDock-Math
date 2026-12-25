@@ -5,6 +5,7 @@ import { SequencesCategory } from '../../category';
 export class LogspaceNode extends BaseNode {
     readonly typeId = 'math-logspace';
     readonly displayName = 'Logspace';
+    readonly description = 'Generates a logarithmically spaced numeric array over a base and exponent range.';
     readonly category = SequencesCategory;
     readonly visible = true;
 

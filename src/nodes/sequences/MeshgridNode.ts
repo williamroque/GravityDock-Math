@@ -7,6 +7,7 @@ import { toNumericArray, type Matrix2D } from '../../utils/matrix';
 export class MeshgridNode extends BaseNode {
     readonly typeId = 'math-meshgrid';
     readonly displayName = 'Meshgrid';
+    readonly description = 'Generates 2D X and Y coordinate grids and a flattened dataframe from X and Y arrays.';
     readonly category = SequencesCategory;
     readonly visible = true;
 

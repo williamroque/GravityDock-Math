@@ -7,6 +7,7 @@ import { toMatrix2D, unwrapMathResult, type Matrix2D } from '../../utils/matrix'
 export class MatrixEigenNode extends BaseNode {
     readonly typeId = 'math-matrix-eigen';
     readonly displayName = 'Eigenvalues';
+    readonly description = 'Computes real and imaginary eigenvalues and eigenvectors of a square matrix.';
     readonly category = LinearAlgebraCategory;
     readonly visible = true;
 

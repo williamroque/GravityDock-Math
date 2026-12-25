@@ -10,6 +10,7 @@ import { adaptiveSimpson } from '../../utils/numeric';
 export class IntegrateNode extends BaseNode {
     readonly typeId = 'math-integrate';
     readonly displayName = 'Integrate';
+    readonly description = 'Computes indefinite symbolic integrals or definite symbolic/numerical integrals.';
     readonly category = CalculusCategory;
     readonly visible = true;
 

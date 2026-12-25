@@ -6,6 +6,7 @@ import { NumberSystemsCategory } from '../../category';
 export class ComplexNode extends BaseNode {
     readonly typeId = 'math-complex';
     readonly displayName = 'Complex Number';
+    readonly description = 'Constructs and operates on complex numbers in Cartesian or polar form, outputting components and string.';
     readonly category = NumberSystemsCategory;
     readonly visible = true;
 

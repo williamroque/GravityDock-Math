@@ -8,6 +8,7 @@ import { dataframeToMatrix, parseMatrixText, toMatrix2D, toNumericArray, unwrapM
 export class MatrixNode extends BaseNode {
     readonly typeId = 'math-matrix';
     readonly displayName = 'Matrix';
+    readonly description = 'Constructs a 2D numeric matrix from text, arrays, dataframes, or matrices with optional reshaping.';
     readonly category = LinearAlgebraCategory;
     readonly visible = true;
 

@@ -8,6 +8,7 @@ import { brentRoot, goldenSectionExtrema } from '../../utils/numeric';
 export class NumericalSolveNode extends BaseNode {
     readonly typeId = 'math-numerical-solve';
     readonly displayName = 'Numerical Solve';
+    readonly description = 'Finds a root, minimum, or maximum of a function numerically on a bounded interval.';
     readonly category = CalculusCategory;
     readonly visible = true;
 

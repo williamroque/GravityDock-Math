@@ -7,6 +7,7 @@ import { extractExpression, normalizeForMathjs } from '../../utils/expression';
 export class SummationNode extends BaseNode {
     readonly typeId = 'math-summation';
     readonly displayName = 'Summation / Product';
+    readonly description = 'Computes a finite summation or product of a term expression with partial results.';
     readonly category = CalculusCategory;
     readonly visible = true;
 

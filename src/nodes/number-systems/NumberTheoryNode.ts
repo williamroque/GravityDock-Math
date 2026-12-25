@@ -52,6 +52,7 @@ function modPow(base: number, exp: number, mod: number): number {
 export class NumberTheoryNode extends BaseNode {
     readonly typeId = 'math-number-theory';
     readonly displayName = 'Number Theory';
+    readonly description = 'Computes GCD, LCM, primality, prime factorization, divisors, or modular exponentiation.';
     readonly category = NumberSystemsCategory;
     readonly visible = true;
 

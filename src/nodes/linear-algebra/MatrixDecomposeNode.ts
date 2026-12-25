@@ -7,6 +7,7 @@ import { computeCholesky, toMatrix2D, unwrapMathResult, type Matrix2D } from '..
 export class MatrixDecomposeNode extends BaseNode {
     readonly typeId = 'math-matrix-decompose';
     readonly displayName = 'Matrix Decompose';
+    readonly description = 'Computes LU, QR, or Cholesky decompositions of a matrix.';
     readonly category = LinearAlgebraCategory;
     readonly visible = true;
 

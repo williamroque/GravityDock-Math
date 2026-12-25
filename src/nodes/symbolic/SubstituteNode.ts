@@ -7,6 +7,7 @@ import { extractExpression, makeExpression } from '../../utils/expression';
 export class SubstituteNode extends BaseNode {
     readonly typeId = 'math-substitute';
     readonly displayName = 'Substitute';
+    readonly description = 'Substitutes a variable and optional extra bindings into a symbolic expression.';
     readonly category = CalculusCategory;
     readonly visible = true;
 

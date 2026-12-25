@@ -20,6 +20,7 @@ const CONSTANTS: Record<string, number> = {
 export class MathConstantNode extends BaseNode {
     readonly typeId = 'math-constant';
     readonly displayName = 'Math Constant';
+    readonly description = 'Outputs a selected mathematical constant (pi, e, tau, phi, roots, logs, or infinity) scaled by a multiplier.';
     readonly category = ExpressionsCategory;
     readonly visible = true;
 

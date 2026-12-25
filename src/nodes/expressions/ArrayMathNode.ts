@@ -5,6 +5,7 @@ import { ExpressionsCategory } from '../../category';
 export class ArrayMathNode extends BaseNode {
     readonly typeId = 'math-array-op';
     readonly displayName = 'Array Math';
+    readonly description = 'Applies element-wise arithmetic, power, modulo, min/max, atan2, hypot, or log operations to a number array.';
     readonly category = ExpressionsCategory;
     readonly visible = true;
 

@@ -7,6 +7,7 @@ import { toMatrix2D, toNumericArray, unwrapMathResult, type Matrix2D } from '../
 export class MatrixSolveNode extends BaseNode {
     readonly typeId = 'math-matrix-solve';
     readonly displayName = 'Solve Linear System';
+    readonly description = 'Solves a linear system Ax = b for x using LU decomposition.';
     readonly category = LinearAlgebraCategory;
     readonly visible = true;
 

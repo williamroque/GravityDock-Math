@@ -9,6 +9,7 @@ import { rk4Solve } from '../../utils/numeric';
 export class OdeSolverNode extends BaseNode {
     readonly typeId = 'math-ode-solve';
     readonly displayName = 'ODE Solver (RK4)';
+    readonly description = 'Solves a first-order ODE dy/dx = f(x, y) numerically using fourth-order Runge-Kutta (RK4).';
     readonly category = CalculusCategory;
     readonly visible = true;
 

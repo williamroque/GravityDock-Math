@@ -11,6 +11,7 @@ import { extractExpression, makeExpression, normalizeForMathjs } from '../../uti
 export class SolveNode extends BaseNode {
     readonly typeId = 'math-solve';
     readonly displayName = 'Solve';
+    readonly description = 'Solves one or more symbolic equations for the requested variables, returning symbolic and numeric roots.';
     readonly category = CalculusCategory;
     readonly visible = true;
 

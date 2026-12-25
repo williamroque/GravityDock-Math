@@ -6,6 +6,7 @@ import { NumberSystemsCategory } from '../../category';
 export class CombinatoricsNode extends BaseNode {
     readonly typeId = 'math-combinatorics';
     readonly displayName = 'Combinatorics';
+    readonly description = 'Computes combinations, permutations, factorial, gamma, Stirling S2, Bell, or Catalan numbers.';
     readonly category = NumberSystemsCategory;
     readonly visible = true;
 

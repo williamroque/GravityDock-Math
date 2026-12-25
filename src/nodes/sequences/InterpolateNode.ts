@@ -8,6 +8,7 @@ import { buildCubicSpline } from '../../utils/numeric';
 export class InterpolateNode extends BaseNode {
     readonly typeId = 'math-interpolate';
     readonly displayName = 'Interpolate';
+    readonly description = 'Interpolates Y values at query X points using linear or cubic spline interpolation.';
     readonly category = SequencesCategory;
     readonly visible = true;
 

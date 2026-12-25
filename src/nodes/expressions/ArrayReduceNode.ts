@@ -5,6 +5,7 @@ import { ExpressionsCategory } from '../../category';
 export class ArrayReduceNode extends BaseNode {
     readonly typeId = 'math-array-reduce';
     readonly displayName = 'Array Reduce';
+    readonly description = 'Computes reductions, norms, cumulative ops, differences, gradients, integrals, clamping, or range remapping on an array.';
     readonly category = ExpressionsCategory;
     readonly visible = true;
 

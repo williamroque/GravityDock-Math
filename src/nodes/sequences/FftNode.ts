@@ -8,6 +8,7 @@ import { toNumericArray } from '../../utils/matrix';
 export class FftNode extends BaseNode {
     readonly typeId = 'math-fft';
     readonly displayName = 'FFT / IFFT';
+    readonly description = 'Computes forward FFT or inverse IFFT with magnitude, phase, frequencies, and a dataframe.';
     readonly category = SequencesCategory;
     readonly visible = true;
 

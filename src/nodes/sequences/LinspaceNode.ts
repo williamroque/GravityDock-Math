@@ -5,6 +5,7 @@ import { SequencesCategory } from '../../category';
 export class LinspaceNode extends BaseNode {
     readonly typeId = 'math-linspace';
     readonly displayName = 'Linspace';
+    readonly description = 'Generates an evenly spaced numeric array between start and end values.';
     readonly category = SequencesCategory;
     readonly visible = true;
 

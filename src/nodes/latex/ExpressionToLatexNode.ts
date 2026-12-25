@@ -7,6 +7,7 @@ import { formatMatrixLatex, isNumericMatrix } from '../../utils/matrix';
 export class ExpressionToLatexNode extends BaseNode {
     readonly typeId = 'math-expression-to-latex';
     readonly displayName = 'Expression to LaTeX';
+    readonly description = 'Converts a math expression or matrix into raw LaTeX and Markdown-wrapped math strings.';
     readonly category = LatexCategory;
     readonly visible = true;
 

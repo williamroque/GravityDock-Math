@@ -7,6 +7,7 @@ import { computeRref, toMatrix2D, unwrapMathResult, type Matrix2D } from '../../
 export class MatrixTransformNode extends BaseNode {
     readonly typeId = 'math-matrix-transform';
     readonly displayName = 'Matrix Transform';
+    readonly description = 'Computes transpose, inverse, pseudoinverse, matrix power, RREF, negation, abs, or row/column normalization.';
     readonly category = LinearAlgebraCategory;
     readonly visible = true;
 

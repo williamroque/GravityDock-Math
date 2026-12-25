@@ -10,6 +10,7 @@ import { extractExpression, makeExpression, normalizeForMathjs } from '../../uti
 export class AlgebraNode extends BaseNode {
     readonly typeId = 'math-algebra';
     readonly displayName = 'Algebra';
+    readonly description = 'Simplifies, expands, factors, decomposes partial fractions, or completes the square symbolically.';
     readonly category = CalculusCategory;
     readonly visible = true;
 

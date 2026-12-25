@@ -6,6 +6,7 @@ import { extractLatexBlocks, latexToExpression, makeExpression } from '../../uti
 export class LatexToExpressionNode extends BaseNode {
     readonly typeId = 'math-latex-to-expression';
     readonly displayName = 'LaTeX to Expression';
+    readonly description = 'Extracts LaTeX math blocks from text or Markdown and converts them into math expressions.';
     readonly category = LatexCategory;
     readonly visible = true;
 
